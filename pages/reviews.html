@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Reviews — TaleStudy</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar__inner">
+    <a href="../index.html" class="navbar__logo">Tale<span>Study</span></a>
+    <ul class="navbar__links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="study.html">Daily Study</a></li>
+      <li><a href="bible.html">Bible</a></li>
+      <li><a href="reviews.html">Book Reviews</a></li>
+      <li><a href="requests.html">Prayer</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <a href="admin.html" class="admin-link">Admin ↗</a>
+    <button class="navbar__hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="../index.html">Home</a>
+  <a href="study.html">Daily Study</a>
+  <a href="bible.html">Bible</a>
+  <a href="reviews.html">Book Reviews</a>
+  <a href="requests.html">Prayer</a>
+  <a href="about.html">About</a>
+</div>
+
+<main class="page-body">
+
+  <div class="page-banner">
+    <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=1200&q=80" alt="Books" loading="eager" />
+    <div class="page-banner__content">
+      <p class="label">Reading</p>
+      <h1>Book Reviews</h1>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="label">Curated Reading</p>
+        <h2>Spiritual Books for Young Believers</h2>
+        <div class="divider"></div>
+        <p>Each review is crafted to help you decide what to pick up next in your spiritual growth journey.</p>
+      </div>
+
+      <!-- Category filter -->
+      <div class="bible-nav reveal" id="categoryFilter">
+        <button class="active" data-cat="all">All Books</button>
+      </div>
+
+      <div id="reviewsList">
+        <div class="loading"><div class="spinner"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leave a recommendation -->
+  <section style="background:var(--cream-deep);">
+    <div class="container--narrow">
+      <div class="section-header reveal section-header--center">
+        <p class="label">Community</p>
+        <h2>Recommend a Book</h2>
+        <div class="divider divider--center"></div>
+        <p>Have a book that changed your life spiritually? Tell the community about it.</p>
+      </div>
+      <div class="comment-form reveal">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="recName" placeholder="Your name" />
+        </div>
+        <div class="form-group">
+          <label>Book Title & Author</label>
+          <input type="text" id="recBook" placeholder="e.g. Steps to Christ by Ellen G. White" />
+        </div>
+        <div class="form-group">
+          <label>Why Should Others Read It?</label>
+          <textarea id="recReason" placeholder="Share a short reflection…"></textarea>
+        </div>
+        <button class="btn btn--primary" id="submitRec">Submit Recommendation →</button>
+      </div>
+
+      <div id="recsList" style="margin-top:32px;"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand-name">Tale<span>Study</span></div>
+        <p class="footer__desc">A devotional space for SDA youths.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul class="footer__links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="study.html">Daily Study</a></li>
+          <li><a href="bible.html">Bible</a></li>
+          <li><a href="requests.html">Prayer</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Developer</h4>
+        <ul class="footer__links">
+          <li><a href="about.html">About Finley</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2025 TaleStudy. Crafted by <a href="about.html">Finley Nyabuga</a>.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="../js/app.js"></script>
+<script>
+function stars(rating) {
+  let html = '';
+  for (let i = 1; i <= 5; i++) {
+    html += `<span class="star ${i <= rating ? '' : 'empty'}">★</span>`;
+  }
+  return html;
+}
+
+let allReviews = [];
+db.ref('reviews').once('value').then(snap => {
+  const listEl = document.getElementById('reviewsList');
+  const filterEl = document.getElementById('categoryFilter');
+
+  if (!snap.exists()) {
+    listEl.innerHTML = '<p style="color:var(--muted)">No reviews posted yet. Check back soon!</p>';
+    return;
+  }
+
+  allReviews = Object.values(snap.val());
+  const cats = ['all', ...new Set(allReviews.map(r => r.category).filter(Boolean))];
+
+  filterEl.innerHTML = cats.map(c => `
+    <button class="${c === 'all' ? 'active' : ''}" data-cat="${c}">
+      ${c === 'all' ? 'All Books' : c}
+    </button>
+  `).join('');
+
+  filterEl.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterEl.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderReviews(btn.dataset.cat);
+    });
+  });
+
+  renderReviews('all');
+});
+
+function renderReviews(cat) {
+  const el = document.getElementById('reviewsList');
+  const filtered = cat === 'all' ? allReviews : allReviews.filter(r => r.category === cat);
+  if (!filtered.length) { el.innerHTML = '<p style="color:var(--muted)">No books in this category yet.</p>'; return; }
+  el.innerHTML = `<div style="display:flex; flex-direction:column; gap:24px;">` + filtered.map(r => `
+    <div class="book-card reveal">
+      <img class="book-cover" src="${r.cover || 'https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=200&q=75'}" alt="${sanitize(r.title)}" loading="lazy" />
+      <div class="book-info">
+        <h3>${sanitize(r.title)}</h3>
+        <p class="book-author">${sanitize(r.author)}</p>
+        <div class="book-rating">${stars(r.rating || 5)}</div>
+        <p class="book-excerpt">${sanitize(r.review || '')}</p>
+        ${r.category ? `<span style="font-family:var(--sans);font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:5px 12px;background:rgba(200,119,58,0.08);color:var(--amber);border-radius:100px;">${sanitize(r.category)}</span>` : ''}
+      </div>
+    </div>
+  `).join('') + '</div>';
+  document.querySelectorAll('.book-card.reveal').forEach(c => revealObserver.observe(c));
+}
+
+// Recommendations
+db.ref('recommendations').orderByChild('timestamp').on('value', snap => {
+  const el = document.getElementById('recsList');
+  if (!snap.exists()) { el.innerHTML = ''; return; }
+  const recs = Object.values(snap.val()).reverse();
+  el.innerHTML = recs.map(r => `
+    <div class="request-card">
+      <p class="request-card__name">${sanitize(r.name)} recommends</p>
+      <p class="request-card__text"><strong>${sanitize(r.book)}</strong></p>
+      <p style="color:var(--muted); font-size:0.95rem; margin-top:8px;">${sanitize(r.reason)}</p>
+      <p class="request-card__date">${formatDate(r.timestamp)}</p>
+    </div>
+  `).join('');
+});
+
+document.getElementById('submitRec').addEventListener('click', () => {
+  const name = document.getElementById('recName').value.trim();
+  const book = document.getElementById('recBook').value.trim();
+  const reason = document.getElementById('recReason').value.trim();
+  if (!name || !book || !reason) return showToast('Please fill all fields.');
+  db.ref('recommendations').push({ name, book, reason, timestamp: Date.now() }).then(() => {
+    document.getElementById('recName').value = '';
+    document.getElementById('recBook').value = '';
+    document.getElementById('recReason').value = '';
+    showToast('Thank you for the recommendation! 📚');
+  }).catch(() => showToast('Something went wrong. Try again.'));
+});
+</script>
+</body>
+</html>

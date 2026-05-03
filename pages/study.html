@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Study — TaleStudy</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar__inner">
+    <a href="../index.html" class="navbar__logo">Tale<span>Study</span></a>
+    <ul class="navbar__links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="study.html">Daily Study</a></li>
+      <li><a href="bible.html">Bible</a></li>
+      <li><a href="reviews.html">Book Reviews</a></li>
+      <li><a href="requests.html">Prayer</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <a href="admin.html" class="admin-link">Admin ↗</a>
+    <button class="navbar__hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="../index.html">Home</a>
+  <a href="study.html">Daily Study</a>
+  <a href="bible.html">Bible</a>
+  <a href="reviews.html">Book Reviews</a>
+  <a href="requests.html">Prayer</a>
+  <a href="about.html">About</a>
+  <a href="admin.html">Admin</a>
+</div>
+
+<main class="page-body">
+
+  <!-- Banner -->
+  <div class="page-banner">
+    <img src="https://images.unsplash.com/photo-1519052537078-e6302a4968d4?w=1200&q=80" alt="Study" loading="eager" />
+    <div class="page-banner__content">
+      <p class="label">Devotional</p>
+      <h1>Daily Study</h1>
+    </div>
+  </div>
+
+  <!-- Study Detail -->
+  <section>
+    <div class="container">
+      <div style="display:grid; grid-template-columns: 2fr 1fr; gap: 60px; align-items: start;">
+
+        <!-- Study content -->
+        <div>
+          <div id="studyContent">
+            <div class="loading"><div class="spinner"></div></div>
+          </div>
+
+          <!-- Comments -->
+          <div style="margin-top: 64px;">
+            <div class="section-header">
+              <p class="label">Discussion</p>
+              <h2>Comments</h2>
+              <div class="divider"></div>
+            </div>
+
+            <!-- Comment form -->
+            <div class="comment-form reveal">
+              <h3>Join the Conversation</h3>
+              <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" id="commentName" placeholder="e.g. Faith Wanjiku" />
+              </div>
+              <div class="form-group">
+                <label>Your Reflection</label>
+                <textarea id="commentText" placeholder="Share what this study means to you…"></textarea>
+              </div>
+              <button class="btn btn--primary" id="submitComment">Post Reflection →</button>
+            </div>
+
+            <div id="commentsList">
+              <div class="loading"><div class="spinner"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div style="position: sticky; top: 88px;">
+          <div style="background:var(--warm-white); border:1px solid var(--border); border-radius:var(--radius); padding:28px; margin-bottom:24px;">
+            <p class="label" style="margin-bottom:12px;">Verse of the Day</p>
+            <p id="sideVerse" style="font-style:italic; font-size:1.05rem; margin-bottom:8px;">Loading…</p>
+            <p id="sideVerseRef" style="font-family:var(--sans); font-size:0.78rem; color:var(--amber); font-weight:600; letter-spacing:0.08em;"></p>
+          </div>
+
+          <div style="background:var(--charcoal); border-radius:var(--radius); padding:28px; margin-bottom:24px;">
+            <p class="label" style="color:var(--amber-light); margin-bottom:12px;">Past Studies</p>
+            <ul id="studyArchive" style="list-style:none; display:flex; flex-direction:column; gap:14px;"></ul>
+          </div>
+
+          <a href="requests.html" class="btn btn--outline" style="width:100%; justify-content:center;">🙏 Submit Prayer Request</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- All Studies Grid -->
+  <section style="background: var(--cream-deep);">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="label">Archive</p>
+        <h2>All Studies</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="grid-3" id="allStudies">
+        <div class="loading" style="grid-column:1/-1;"><div class="spinner"></div></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand-name">Tale<span>Study</span></div>
+        <p class="footer__desc">A devotional space for SDA youths — built by Finley Nyabuga, Tales Online.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul class="footer__links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="study.html">Daily Study</a></li>
+          <li><a href="bible.html">Bible</a></li>
+          <li><a href="reviews.html">Book Reviews</a></li>
+          <li><a href="requests.html">Prayer</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Developer</h4>
+        <ul class="footer__links">
+          <li><a href="about.html">About Finley</a></li>
+          <li><a href="admin.html">Admin</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2025 TaleStudy. Crafted by <a href="about.html">Finley Nyabuga</a>.</span>
+      <span>Built with faith & Firebase.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="../js/app.js"></script>
+<script>
+const urlParams = new URLSearchParams(window.location.search);
+let studyId = urlParams.get('id');
+
+// Load study
+function loadStudy(id, data) {
+  const el = document.getElementById('studyContent');
+  el.innerHTML = `
+    <p class="label" style="margin-bottom:8px;">${sanitize(data.category || 'Daily Study')}</p>
+    <h1 style="margin-bottom:16px;">${sanitize(data.title)}</h1>
+    <div class="card__meta" style="margin-bottom:32px;">
+      <span>${formatDate(data.date)}</span>
+    </div>
+    ${data.image ? `<img src="${data.image}" alt="${sanitize(data.title)}" style="width:100%;border-radius:var(--radius);margin-bottom:36px;max-height:420px;object-fit:cover;" loading="lazy"/>` : ''}
+    <div class="study-body">${data.body.replace(/\n/g, '<br/>')}</div>
+  `;
+  loadComments(id);
+}
+
+// If no ID, load latest
+if (!studyId) {
+  db.ref('studies').orderByChild('date').limitToLast(1).once('value').then(snap => {
+    if (!snap.exists()) {
+      document.getElementById('studyContent').innerHTML = '<p style="color:var(--muted)">No studies posted yet. Check back soon!</p>';
+      return;
+    }
+    const [key, data] = Object.entries(snap.val())[0];
+    studyId = key;
+    loadStudy(key, data);
+  });
+} else {
+  db.ref(`studies/${studyId}`).once('value').then(snap => {
+    if (!snap.exists()) { document.getElementById('studyContent').innerHTML = '<p>Study not found.</p>'; return; }
+    loadStudy(studyId, snap.val());
+  });
+}
+
+// Comments
+function loadComments(id) {
+  const el = document.getElementById('commentsList');
+  db.ref(`comments/${id}`).orderByChild('timestamp').on('value', snap => {
+    if (!snap.exists()) {
+      el.innerHTML = '<p style="color:var(--muted); font-family:var(--sans); font-size:0.9rem;">Be the first to share your reflection.</p>';
+      return;
+    }
+    const comments = Object.values(snap.val()).reverse();
+    el.innerHTML = comments.map(c => `
+      <div class="comment-item">
+        <div class="comment-item__header">
+          <div class="comment-avatar">${avatarInitial(c.name)}</div>
+          <span class="comment-item__name">${sanitize(c.name)}</span>
+          <span class="comment-item__date">${formatDate(c.timestamp)}</span>
+        </div>
+        <p class="comment-item__text">${sanitize(c.text)}</p>
+      </div>
+    `).join('');
+  });
+}
+
+// Submit comment
+document.getElementById('submitComment').addEventListener('click', () => {
+  if (!studyId) return showToast('Please wait, loading study…');
+  const name = document.getElementById('commentName').value.trim();
+  const text = document.getElementById('commentText').value.trim();
+  if (!name || !text) return showToast('Please fill in both fields.');
+  if (text.length < 5) return showToast('Write a little more! 😊');
+  db.ref(`comments/${studyId}`).push({ name, text, timestamp: Date.now() }).then(() => {
+    document.getElementById('commentName').value = '';
+    document.getElementById('commentText').value = '';
+    showToast('Reflection posted! Thank you 🙏');
+  }).catch(() => showToast('Something went wrong. Try again.'));
+});
+
+// Sidebar: verse
+db.ref('dailyVerse').once('value').then(snap => {
+  const v = snap.val();
+  if (v) {
+    document.getElementById('sideVerse').textContent = v.text.slice(0, 120) + '…';
+    document.getElementById('sideVerseRef').textContent = v.reference;
+  }
+});
+
+// Sidebar: archive
+db.ref('studies').orderByChild('date').limitToLast(6).once('value').then(snap => {
+  const ul = document.getElementById('studyArchive');
+  if (!snap.exists()) { ul.innerHTML = '<li style="color:rgba(247,243,236,0.45); font-size:0.88rem;">None yet.</li>'; return; }
+  ul.innerHTML = Object.entries(snap.val()).reverse().map(([key, s]) => `
+    <li>
+      <a href="study.html?id=${key}" style="color:rgba(247,243,236,0.7); font-size:0.92rem; line-height:1.4; display:block; padding-bottom:12px; border-bottom:1px solid rgba(255,255,255,0.07); transition:color 0.2s;" onmouseover="this.style.color='var(--amber-light)'" onmouseout="this.style.color='rgba(247,243,236,0.7)'">
+        ${sanitize(s.title)}
+        <span style="display:block; font-family:var(--sans); font-size:0.7rem; color:var(--amber-light); margin-top:3px;">${formatDate(s.date)}</span>
+      </a>
+    </li>
+  `).join('');
+});
+
+// All studies grid
+db.ref('studies').orderByChild('date').once('value').then(snap => {
+  const el = document.getElementById('allStudies');
+  if (!snap.exists()) { el.innerHTML = '<p style="color:var(--muted)">No studies yet.</p>'; return; }
+  const studies = Object.entries(snap.val()).reverse();
+  el.innerHTML = studies.map(([key, s]) => `
+    <a href="study.html?id=${key}" class="card reveal">
+      <img class="card__img" src="${s.image || 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=500&q=70'}" alt="${sanitize(s.title)}" loading="lazy" />
+      <div class="card__body">
+        <p class="label card__label">${sanitize(s.category || 'Study')}</p>
+        <h3 class="card__title">${sanitize(s.title)}</h3>
+        <p class="card__excerpt">${sanitize((s.excerpt || s.body || '').slice(0, 100))}…</p>
+        <div class="card__meta"><span>${formatDate(s.date)}</span></div>
+      </div>
+    </a>
+  `).join('');
+  document.querySelectorAll('.card.reveal').forEach(c => revealObserver.observe(c));
+});
+</script>
+</body>
+</html>

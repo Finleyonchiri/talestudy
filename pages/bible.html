@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bible Study — TaleStudy</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar__inner">
+    <a href="../index.html" class="navbar__logo">Tale<span>Study</span></a>
+    <ul class="navbar__links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="study.html">Daily Study</a></li>
+      <li><a href="bible.html">Bible</a></li>
+      <li><a href="reviews.html">Book Reviews</a></li>
+      <li><a href="requests.html">Prayer</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <a href="admin.html" class="admin-link">Admin ↗</a>
+    <button class="navbar__hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="../index.html">Home</a>
+  <a href="study.html">Daily Study</a>
+  <a href="bible.html">Bible</a>
+  <a href="reviews.html">Book Reviews</a>
+  <a href="requests.html">Prayer</a>
+  <a href="about.html">About</a>
+</div>
+
+<main class="page-body">
+
+  <div class="page-banner">
+    <img src="https://images.unsplash.com/photo-1585776245991-cf89dd7fc73a?w=1200&q=80" alt="Bible" loading="eager" />
+    <div class="page-banner__content">
+      <p class="label">Scripture</p>
+      <h1>Bible Study</h1>
+    </div>
+  </div>
+
+  <!-- Filter by topic -->
+  <section>
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="label">Topics</p>
+        <h2>Explore by Theme</h2>
+        <div class="divider"></div>
+        <p>Select a theme to filter passages curated for young Adventist believers.</p>
+      </div>
+
+      <div class="bible-nav reveal" id="topicFilters">
+        <button class="active" data-topic="all">All Passages</button>
+      </div>
+
+      <div id="passagesList">
+        <div class="loading"><div class="spinner"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Verse Banner -->
+  <section style="background: var(--charcoal); padding: 60px 0; text-align:center;">
+    <div class="container--narrow">
+      <p class="label" style="color:var(--amber-light); margin-bottom:20px;">Word for the Week</p>
+      <p id="weekVerse" style="font-family:var(--serif-display); font-size:clamp(1.4rem,3vw,2rem); color:var(--cream); font-style:italic; line-height:1.55; margin-bottom:16px;">Loading…</p>
+      <p id="weekVerseRef" style="font-family:var(--sans); font-size:0.8rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--amber-light);"></p>
+    </div>
+  </section>
+
+  <!-- Bible Books Quick Reference -->
+  <section style="background: var(--cream-deep);">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="label">Books of the Bible</p>
+        <h2>Old & New Testament</h2>
+        <div class="divider"></div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:40px;" class="reveal">
+        <div>
+          <h3 style="margin-bottom:20px; font-size:1.2rem; color:var(--amber);">Old Testament</h3>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;" id="otBooks"></div>
+        </div>
+        <div>
+          <h3 style="margin-bottom:20px; font-size:1.2rem; color:var(--amber);">New Testament</h3>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;" id="ntBooks"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand-name">Tale<span>Study</span></div>
+        <p class="footer__desc">A devotional space for SDA youths.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul class="footer__links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="study.html">Daily Study</a></li>
+          <li><a href="reviews.html">Book Reviews</a></li>
+          <li><a href="requests.html">Prayer</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Developer</h4>
+        <ul class="footer__links">
+          <li><a href="about.html">About Finley</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2025 TaleStudy. Crafted by <a href="about.html">Finley Nyabuga</a>.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="../js/app.js"></script>
+<script>
+const OT = ['Genesis','Exodus','Leviticus','Numbers','Deuteronomy','Joshua','Judges','Ruth','1 Samuel','2 Samuel','1 Kings','2 Kings','1 Chronicles','2 Chronicles','Ezra','Nehemiah','Esther','Job','Psalms','Proverbs','Ecclesiastes','Song of Solomon','Isaiah','Jeremiah','Lamentations','Ezekiel','Daniel','Hosea','Joel','Amos','Obadiah','Jonah','Micah','Nahum','Habakkuk','Zephaniah','Haggai','Zechariah','Malachi'];
+const NT = ['Matthew','Mark','Luke','John','Acts','Romans','1 Corinthians','2 Corinthians','Galatians','Ephesians','Philippians','Colossians','1 Thessalonians','2 Thessalonians','1 Timothy','2 Timothy','Titus','Philemon','Hebrews','James','1 Peter','2 Peter','1 John','2 John','3 John','Jude','Revelation'];
+
+function bookTag(b) {
+  return `<span style="font-family:var(--sans);font-size:0.72rem;font-weight:600;letter-spacing:0.06em;padding:5px 12px;background:var(--warm-white);border:1px solid var(--border);border-radius:100px;cursor:default;transition:var(--transition);" onmouseover="this.style.borderColor='var(--amber)';this.style.color='var(--amber)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='inherit'">${b}</span>`;
+}
+document.getElementById('otBooks').innerHTML = OT.map(bookTag).join('');
+document.getElementById('ntBooks').innerHTML = NT.map(bookTag).join('');
+
+// Week verse
+db.ref('dailyVerse').once('value').then(snap => {
+  const v = snap.val();
+  if (v) {
+    document.getElementById('weekVerse').textContent = `"${v.text}"`;
+    document.getElementById('weekVerseRef').textContent = v.reference;
+  }
+});
+
+// Load passages from Firebase
+let allPassages = [];
+db.ref('passages').once('value').then(snap => {
+  const filtersEl = document.getElementById('topicFilters');
+  const listEl = document.getElementById('passagesList');
+
+  if (!snap.exists()) {
+    listEl.innerHTML = '<p style="color:var(--muted)">No passages uploaded yet. Admin can add passages.</p>';
+    return;
+  }
+
+  allPassages = Object.values(snap.val());
+  const topics = ['all', ...new Set(allPassages.map(p => p.topic).filter(Boolean))];
+
+  filtersEl.innerHTML = topics.map(t => `
+    <button class="${t === 'all' ? 'active' : ''}" data-topic="${t}">
+      ${t === 'all' ? 'All Passages' : t}
+    </button>
+  `).join('');
+
+  filtersEl.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      filtersEl.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPassages(btn.dataset.topic);
+    });
+  });
+
+  renderPassages('all');
+});
+
+function renderPassages(topic) {
+  const listEl = document.getElementById('passagesList');
+  const filtered = topic === 'all' ? allPassages : allPassages.filter(p => p.topic === topic);
+  if (!filtered.length) { listEl.innerHTML = '<p style="color:var(--muted)">No passages in this topic yet.</p>'; return; }
+  listEl.innerHTML = filtered.map(p => `
+    <div class="passage-block reveal">
+      <p class="passage-ref">${sanitize(p.reference)} ${p.topic ? `<span style="color:var(--muted);margin-left:10px;font-weight:400;">— ${sanitize(p.topic)}</span>` : ''}</p>
+      <p class="passage-text">"${sanitize(p.text)}"</p>
+      ${p.note ? `<p class="passage-note">${sanitize(p.note)}</p>` : ''}
+    </div>
+  `).join('');
+  document.querySelectorAll('.passage-block.reveal').forEach(el => revealObserver.observe(el));
+}
+</script>
+</body>
+</html>

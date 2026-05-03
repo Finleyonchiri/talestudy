@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaleStudy — SDA Youth Devotional</title>
+  <meta name="description" content="A warm devotional space for Seventh-day Adventist youths — daily verses, Bible studies, book reviews and prayer." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="https://api.iconify.design/mdi:book-open-page-variant.svg" />
+</head>
+<body>
+
+<!-- ─── NAVBAR ─── -->
+<nav class="navbar">
+  <div class="navbar__inner">
+    <a href="index.html" class="navbar__logo">Tale<span>Study</span></a>
+    <ul class="navbar__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="pages/study.html">Daily Study</a></li>
+      <li><a href="pages/bible.html">Bible</a></li>
+      <li><a href="pages/reviews.html">Book Reviews</a></li>
+      <li><a href="pages/requests.html">Prayer</a></li>
+      <li><a href="pages/about.html">About</a></li>
+    </ul>
+    <a href="pages/admin.html" class="admin-link">Admin ↗</a>
+    <button class="navbar__hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="pages/study.html">Daily Study</a>
+  <a href="pages/bible.html">Bible</a>
+  <a href="pages/reviews.html">Book Reviews</a>
+  <a href="pages/requests.html">Prayer</a>
+  <a href="pages/about.html">About</a>
+  <a href="pages/admin.html">Admin</a>
+</div>
+
+<main class="page-body">
+
+  <!-- ─── HERO ─── -->
+  <section class="hero">
+    <div class="hero__left fade-up">
+      <div class="hero__eyebrow">
+        <div class="hero__eyebrow-line"></div>
+        <span class="label">Seventh-day Adventist Youth</span>
+      </div>
+      <h1 class="hero__title">
+        Grow Deeper.<br><em>Stay Rooted.</em>
+      </h1>
+      <p class="hero__desc">
+        A devotional space crafted for young believers — daily scripture, intentional study, and a community that keeps the Sabbath sacred.
+      </p>
+      <div class="hero__actions">
+        <a href="pages/study.html" class="btn btn--primary">Today's Study →</a>
+        <a href="pages/bible.html" class="btn btn--outline">Explore Bible</a>
+      </div>
+    </div>
+    <div class="hero__right">
+      <img
+        src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=900&q=80"
+        alt="Open Bible on wooden table"
+        loading="eager"
+      />
+      <div class="hero__verse-badge" id="heroBadge">
+        <p id="heroBadgeText">Loading verse…</p>
+        <span id="heroBadgeRef"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── VERSE OF THE DAY ─── -->
+  <section class="verse-section">
+    <div class="container--narrow" style="text-align:center;">
+      <p class="label">Verse of the Day</p>
+      <p id="daily-verse-text" class="italic">Loading today's verse…</p>
+      <p class="verse__ref" id="daily-verse-ref"></p>
+    </div>
+  </section>
+
+  <!-- ─── FEATURED STUDY ─── -->
+  <section style="background: var(--cream-deep);">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="label">Featured</p>
+        <h2>Today's Study</h2>
+        <div class="divider"></div>
+        <p>Dive into today's devotional reflection, crafted to draw you closer to scripture and to God.</p>
+      </div>
+      <div class="featured-study reveal" id="featuredStudy">
+        <div class="loading"><div class="spinner"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── RECENT STUDIES ─── -->
+  <section>
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="label">Archive</p>
+        <h2>Recent Studies</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="grid-3" id="recentStudies">
+        <div class="loading" style="grid-column:1/-1;"><div class="spinner"></div></div>
+      </div>
+      <div style="text-align:center; margin-top:48px;">
+        <a href="pages/study.html" class="btn btn--outline">View All Studies →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── QUOTE BLOCK ─── -->
+  <section style="background: var(--charcoal); padding: 60px 0; text-align:center;">
+    <div class="container--narrow">
+      <p class="label" style="color:var(--amber-light); margin-bottom:20px;">Inspiration</p>
+      <blockquote id="quoteBlock" style="font-family:var(--serif-display); font-size:clamp(1.4rem,3vw,2rem); color:var(--cream); font-style:italic; line-height:1.5; margin-bottom:20px;">
+        "Loading quote…"
+      </blockquote>
+      <p id="quoteAuthor" style="font-family:var(--sans); font-size:0.8rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--amber-light);"></p>
+    </div>
+  </section>
+
+  <!-- ─── BOOK REVIEWS TEASER ─── -->
+  <section style="background: var(--cream-deep);">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="label">Reading</p>
+        <h2>Book Reviews</h2>
+        <div class="divider"></div>
+        <p>Spiritual reading that shapes character. Curated for Adventist youth.</p>
+      </div>
+      <div class="grid-3" id="homeReviews">
+        <div class="loading" style="grid-column:1/-1;"><div class="spinner"></div></div>
+      </div>
+      <div style="text-align:center; margin-top:48px;">
+        <a href="pages/reviews.html" class="btn btn--outline">See All Reviews →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PRAYER CTA ─── -->
+  <div class="prayer-wall">
+    <div class="container">
+      <p class="label">Community</p>
+      <h2>Share a Prayer Request</h2>
+      <p>You don't have to carry it alone. Submit your request and let the community lift you up in prayer.</p>
+      <a href="pages/requests.html" class="btn btn--primary">Submit a Request →</a>
+    </div>
+  </div>
+
+</main>
+
+<!-- ─── FOOTER ─── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand-name">Tale<span>Study</span></div>
+        <p class="footer__desc">A devotional space for Seventh-day Adventist youths — built by Finley Nyabuga of Tales Online.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul class="footer__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="pages/study.html">Daily Study</a></li>
+          <li><a href="pages/bible.html">Bible Study</a></li>
+          <li><a href="pages/reviews.html">Book Reviews</a></li>
+          <li><a href="pages/requests.html">Prayer Wall</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Developer</h4>
+        <ul class="footer__links">
+          <li><a href="pages/about.html">About Finley</a></li>
+          <li><a href="pages/admin.html">Admin Portal</a></li>
+          <li><a href="https://talesonline.co.ke" target="_blank">Tales Online ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2025 TaleStudy. Crafted by <a href="pages/about.html">Finley Nyabuga</a> — Tales Online IT.</span>
+      <span>Built with faith & Firebase.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="js/app.js"></script>
+<script>
+// ─── Home Page Logic ───
+
+// Daily Verse from Firebase
+db.ref('dailyVerse').once('value').then(snap => {
+  const v = snap.val();
+  if (v) {
+    document.getElementById('daily-verse-text').textContent = v.text;
+    document.getElementById('daily-verse-ref').textContent = v.reference;
+    document.getElementById('heroBadgeText').textContent = v.text.length > 100 ? v.text.slice(0, 100) + '…' : v.text;
+    document.getElementById('heroBadgeRef').textContent = v.reference;
+  }
+});
+
+// Daily Quote
+db.ref('quotes').once('value').then(snap => {
+  const data = snap.val();
+  if (data) {
+    const quotes = Object.values(data);
+    const q = quotes[Math.floor(Math.random() * quotes.length)];
+    document.getElementById('quoteBlock').textContent = `"${q.text}"`;
+    document.getElementById('quoteAuthor').textContent = `— ${q.author}`;
+  }
+});
+
+// Featured Study (latest)
+db.ref('studies').orderByChild('date').limitToLast(1).once('value').then(snap => {
+  const el = document.getElementById('featuredStudy');
+  if (!snap.exists()) { el.innerHTML = '<p style="padding:32px;color:var(--muted)">No studies yet.</p>'; return; }
+  const study = Object.values(snap.val())[0];
+  el.innerHTML = `
+    <img class="featured-study__img" src="${study.image || 'https://images.unsplash.com/photo-1519052537078-e6302a4968d4?w=600&q=75'}" alt="${sanitize(study.title)}" loading="lazy" />
+    <div class="featured-study__body">
+      <p class="label">Featured Study</p>
+      <h2>${sanitize(study.title)}</h2>
+      <p>${sanitize(study.excerpt || study.body?.slice(0, 160) + '…')}</p>
+      <a href="pages/study.html?id=${study.id || ''}" class="btn btn--primary">Read Study →</a>
+    </div>
+  `;
+  revealObserver.observe(el);
+});
+
+// Recent Studies (3)
+db.ref('studies').orderByChild('date').limitToLast(4).once('value').then(snap => {
+  const el = document.getElementById('recentStudies');
+  if (!snap.exists()) { el.innerHTML = '<p style="color:var(--muted)">No studies posted yet.</p>'; return; }
+  const studies = Object.entries(snap.val()).reverse().slice(0,3);
+  el.innerHTML = studies.map(([key, s]) => `
+    <a href="pages/study.html?id=${key}" class="card reveal">
+      <img class="card__img" src="${s.image || 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500&q=70'}" alt="${sanitize(s.title)}" loading="lazy" />
+      <div class="card__body">
+        <p class="label card__label">${sanitize(s.category || 'Study')}</p>
+        <h3 class="card__title">${sanitize(s.title)}</h3>
+        <p class="card__excerpt">${sanitize((s.excerpt || s.body || '').slice(0, 110))}…</p>
+        <div class="card__meta">
+          <span>${formatDate(s.date)}</span>
+        </div>
+      </div>
+    </a>
+  `).join('');
+  document.querySelectorAll('.card.reveal').forEach(c => revealObserver.observe(c));
+});
+
+// Book Reviews teaser (3)
+db.ref('reviews').limitToLast(3).once('value').then(snap => {
+  const el = document.getElementById('homeReviews');
+  if (!snap.exists()) { el.innerHTML = '<p style="color:var(--muted)">No reviews yet.</p>'; return; }
+  const reviews = Object.values(snap.val()).reverse().slice(0,3);
+  el.innerHTML = reviews.map(r => `
+    <div class="card reveal">
+      <img class="card__img" src="${r.cover || 'https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=500&q=70'}" alt="${sanitize(r.title)}" loading="lazy" />
+      <div class="card__body">
+        <p class="label card__label">Book Review</p>
+        <h3 class="card__title">${sanitize(r.title)}</h3>
+        <p class="card__excerpt">${sanitize(r.author)}</p>
+        <a href="pages/reviews.html" class="btn btn--ghost">Read Review →</a>
+      </div>
+    </div>
+  `).join('');
+  document.querySelectorAll('.card.reveal').forEach(c => revealObserver.observe(c));
+});
+</script>
+</body>
+</html>

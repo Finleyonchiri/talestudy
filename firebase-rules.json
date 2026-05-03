@@ -1,0 +1,68 @@
+{
+  "rules": {
+
+    "dailyVerse": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+
+    "quotes": {
+      ".read": true,
+      ".write": "auth != null",
+      "$quoteId": {
+        ".validate": "newData.hasChildren(['text', 'author']) && newData.child('text').isString() && newData.child('text').val().length <= 600 && newData.child('author').isString()"
+      }
+    },
+
+    "studies": {
+      ".read": true,
+      ".write": "auth != null",
+      "$studyId": {
+        ".validate": "newData.hasChildren(['title', 'body', 'date']) && newData.child('title').isString() && newData.child('title').val().length <= 200 && newData.child('body').isString() && newData.child('body').val().length <= 20000"
+      }
+    },
+
+    "passages": {
+      ".read": true,
+      ".write": "auth != null",
+      "$passageId": {
+        ".validate": "newData.hasChildren(['reference', 'text']) && newData.child('reference').isString() && newData.child('text').isString() && newData.child('text').val().length <= 2000"
+      }
+    },
+
+    "reviews": {
+      ".read": true,
+      ".write": "auth != null",
+      "$reviewId": {
+        ".validate": "newData.hasChildren(['title', 'author', 'review']) && newData.child('title').isString() && newData.child('review').isString() && newData.child('review').val().length <= 5000"
+      }
+    },
+
+    "comments": {
+      ".read": true,
+      "$studyId": {
+        "$commentId": {
+          ".write": "newData.exists() && auth == null || auth != null",
+          ".validate": "newData.hasChildren(['name', 'text', 'timestamp']) && newData.child('name').isString() && newData.child('name').val().length >= 2 && newData.child('name').val().length <= 80 && newData.child('text').isString() && newData.child('text').val().length >= 5 && newData.child('text').val().length <= 1000 && newData.child('timestamp').isNumber()"
+        }
+      }
+    },
+
+    "prayerRequests": {
+      ".read": true,
+      "$requestId": {
+        ".write": "newData.exists() && auth == null || auth != null",
+        ".validate": "newData.hasChildren(['text', 'timestamp']) && newData.child('text').isString() && newData.child('text').val().length >= 8 && newData.child('text').val().length <= 800 && newData.child('timestamp').isNumber()"
+      }
+    },
+
+    "recommendations": {
+      ".read": true,
+      "$recId": {
+        ".write": "newData.exists() && auth == null || auth != null",
+        ".validate": "newData.hasChildren(['name', 'book', 'reason', 'timestamp']) && newData.child('book').isString() && newData.child('book').val().length <= 200 && newData.child('reason').isString() && newData.child('reason').val().length <= 600 && newData.child('timestamp').isNumber()"
+      }
+    }
+
+  }
+}

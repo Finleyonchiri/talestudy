@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — TaleStudy</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    body { background: var(--charcoal); }
+    .admin-wrap { min-height: 100vh; display: flex; flex-direction: column; }
+
+    /* Login */
+    .login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .login-box {
+      background: var(--warm-white);
+      border-radius: var(--radius);
+      padding: 52px 44px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.35);
+    }
+    .login-logo {
+      font-family: var(--serif-display);
+      font-size: 2rem;
+      color: var(--charcoal);
+      margin-bottom: 6px;
+    }
+    .login-logo span { color: var(--amber); }
+    .login-sub {
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 36px;
+    }
+    #loginError {
+      background: rgba(201,57,10,0.08);
+      color: var(--red-accent);
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      font-family: var(--sans);
+      font-size: 0.83rem;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    /* Dashboard */
+    .admin-dashboard { display: none; }
+    .admin-header {
+      background: var(--warm-white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .admin-header-logo {
+      font-family: var(--serif-display);
+      font-size: 1.4rem;
+      color: var(--charcoal);
+    }
+    .admin-header-logo span { color: var(--amber); }
+    .admin-header-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .admin-user {
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .admin-body {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      min-height: calc(100vh - 64px);
+    }
+    .admin-sidebar {
+      background: var(--charcoal);
+      padding: 28px 0;
+    }
+    .admin-nav-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(247,243,236,0.5);
+      padding: 14px 28px;
+      cursor: pointer;
+      border: none;
+      background: none;
+      border-left: 3px solid transparent;
+      transition: var(--transition);
+    }
+    .admin-nav-item:hover { color: rgba(247,243,236,0.85); }
+    .admin-nav-item.active {
+      color: var(--amber-light);
+      border-left-color: var(--amber);
+      background: rgba(200,119,58,0.06);
+    }
+    .admin-content {
+      background: var(--cream);
+      padding: 48px 48px;
+      overflow-y: auto;
+    }
+    .admin-panel { display: none; }
+    .admin-panel.active { display: block; }
+    .admin-panel h2 { margin-bottom: 8px; }
+    .admin-panel > p { color: var(--muted); margin-bottom: 32px; font-size:0.97rem; }
+
+    .admin-form {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px;
+      margin-bottom: 40px;
+      max-width: 700px;
+    }
+    .admin-form h3 { margin-bottom: 24px; font-size: 1.2rem; }
+
+    .admin-list { max-width: 700px; }
+    .admin-list-item {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .admin-list-item-body h4 { font-size: 1rem; margin-bottom: 4px; }
+    .admin-list-item-body p { font-size: 0.88rem; color: var(--muted); }
+    .admin-delete {
+      background: none;
+      border: 1px solid rgba(201,57,10,0.25);
+      color: var(--red-accent);
+      padding: 6px 14px;
+      border-radius: var(--radius);
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+    .admin-delete:hover { background: var(--red-accent); color: white; border-color: var(--red-accent); }
+
+    @media (max-width: 768px) {
+      .admin-body { grid-template-columns: 1fr; }
+      .admin-sidebar { display: flex; overflow-x: auto; padding: 12px 0; }
+      .admin-nav-item { white-space: nowrap; border-left: none; border-bottom: 3px solid transparent; padding: 10px 18px; }
+      .admin-nav-item.active { border-bottom-color: var(--amber); border-left: none; }
+      .admin-content { padding: 28px 20px; }
+      .login-box { padding: 36px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">Tale<span>Study</span></div>
+    <p class="login-sub">Admin Portal</p>
+    <div id="loginError"></div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" id="loginEmail" placeholder="admin@talestudy.co.ke" />
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="loginPassword" placeholder="••••••••" />
+    </div>
+    <button class="btn btn--primary" id="loginBtn" style="width:100%; justify-content:center; margin-bottom:16px;">Sign In →</button>
+    <button class="btn btn--ghost" id="signupBtn" style="width:100%; justify-content:center;">Create Admin Account</button>
+    <p style="font-family:var(--sans); font-size:0.72rem; color:var(--muted); text-align:center; margin-top:16px;">
+      <a href="../index.html" style="color:var(--amber);">← Back to TaleStudy</a>
+    </p>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="admin-dashboard" id="adminDashboard">
+  <div class="admin-header">
+    <div class="admin-header-logo">Tale<span>Study</span> <span style="font-family:var(--sans); font-size:0.72rem; color:var(--muted); margin-left:8px; font-weight:400;">Admin</span></div>
+    <div class="admin-header-right">
+      <span class="admin-user" id="adminUserEmail"></span>
+      <button class="btn btn--ghost" id="logoutBtn">Sign Out</button>
+      <a href="../index.html" style="font-family:var(--sans); font-size:0.75rem; color:var(--amber);">View Site ↗</a>
+    </div>
+  </div>
+  <div class="admin-body">
+    <div class="admin-sidebar">
+      <button class="admin-nav-item active" data-panel="verse">Daily Verse</button>
+      <button class="admin-nav-item" data-panel="studies">Studies</button>
+      <button class="admin-nav-item" data-panel="quotes">Quotes</button>
+      <button class="admin-nav-item" data-panel="passages">Passages</button>
+      <button class="admin-nav-item" data-panel="reviews">Book Reviews</button>
+      <button class="admin-nav-item" data-panel="requests">Prayer Requests</button>
+    </div>
+    <div class="admin-content">
+
+      <!-- VERSE PANEL -->
+      <div class="admin-panel active" id="panel-verse">
+        <h2>Daily Verse</h2>
+        <p>Update the verse shown on the homepage and study sidebar. Replaces the existing one.</p>
+        <div class="admin-form">
+          <h3>Set Today's Verse</h3>
+          <div class="form-group">
+            <label>Verse Text</label>
+            <textarea id="verseText" placeholder="For God so loved the world…" style="min-height:100px;"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Reference</label>
+            <input type="text" id="verseRef" placeholder="John 3:16 (NKJV)" />
+          </div>
+          <button class="btn btn--primary" id="saveVerse">Save Verse →</button>
+        </div>
+        <div class="admin-list-item" style="max-width:700px;">
+          <div class="admin-list-item-body">
+            <h4>Current Verse</h4>
+            <p id="currentVersePreview" style="margin-top:6px; font-style:italic;">Loading…</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- STUDIES PANEL -->
+      <div class="admin-panel" id="panel-studies">
+        <h2>Daily Studies</h2>
+        <p>Post a new devotional study. It will appear on the Study page and homepage.</p>
+        <div class="admin-form">
+          <h3>New Study</h3>
+          <div class="form-group">
+            <label>Title</label>
+            <input type="text" id="studyTitle" placeholder="e.g. The Sabbath Rest — A Gift, Not a Rule" />
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <input type="text" id="studyCategory" placeholder="e.g. Sabbath, Prayer, Faith, Family" />
+          </div>
+          <div class="form-group">
+            <label>Short Excerpt (shown on cards)</label>
+            <input type="text" id="studyExcerpt" placeholder="One-line teaser…" />
+          </div>
+          <div class="form-group">
+            <label>Study Body</label>
+            <textarea id="studyBody" placeholder="Write the full devotional here. You can use line breaks." style="min-height:200px;"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Cover Image URL <span style="color:var(--muted); font-weight:400;">(Unsplash or direct link)</span></label>
+            <input type="url" id="studyImage" placeholder="https://images.unsplash.com/…" />
+          </div>
+          <button class="btn btn--primary" id="saveStudy">Publish Study →</button>
+        </div>
+        <h3 style="margin-bottom:16px;">Published Studies</h3>
+        <div class="admin-list" id="adminStudiesList"><div class="loading"><div class="spinner"></div></div></div>
+      </div>
+
+      <!-- QUOTES PANEL -->
+      <div class="admin-panel" id="panel-quotes">
+        <h2>Inspirational Quotes</h2>
+        <p>Add quotes that appear randomly on the homepage. Great for Ellen G. White, Scripture paraphrases, or other spiritual voices.</p>
+        <div class="admin-form">
+          <h3>Add Quote</h3>
+          <div class="form-group">
+            <label>Quote Text</label>
+            <textarea id="quoteText" placeholder="We are to be channels through which God's blessings flow…" style="min-height:100px;"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Author</label>
+            <input type="text" id="quoteAuthorInput" placeholder="e.g. Ellen G. White" />
+          </div>
+          <button class="btn btn--primary" id="saveQuote">Save Quote →</button>
+        </div>
+        <h3 style="margin-bottom:16px;">All Quotes</h3>
+        <div class="admin-list" id="adminQuotesList"><div class="loading"><div class="spinner"></div></div></div>
+      </div>
+
+      <!-- PASSAGES PANEL -->
+      <div class="admin-panel" id="panel-passages">
+        <h2>Bible Passages</h2>
+        <p>Add curated passages shown on the Bible Study page. Group by topic for filtering.</p>
+        <div class="admin-form">
+          <h3>Add Passage</h3>
+          <div class="form-group">
+            <label>Scripture Reference</label>
+            <input type="text" id="passRef" placeholder="e.g. Philippians 4:13" />
+          </div>
+          <div class="form-group">
+            <label>Passage Text</label>
+            <textarea id="passText" placeholder="I can do all things through Christ who strengthens me." style="min-height:100px;"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Topic / Theme</label>
+            <input type="text" id="passTopic" placeholder="e.g. Strength, Faith, Prayer, Sabbath" />
+          </div>
+          <div class="form-group">
+            <label>Reflection Note <span style="color:var(--muted); font-weight:400;">(optional)</span></label>
+            <textarea id="passNote" placeholder="Short reflection on this passage…" style="min-height:80px;"></textarea>
+          </div>
+          <button class="btn btn--primary" id="savePassage">Add Passage →</button>
+        </div>
+        <h3 style="margin-bottom:16px;">All Passages</h3>
+        <div class="admin-list" id="adminPassagesList"><div class="loading"><div class="spinner"></div></div></div>
+      </div>
+
+      <!-- REVIEWS PANEL -->
+      <div class="admin-panel" id="panel-reviews">
+        <h2>Book Reviews</h2>
+        <p>Add official book reviews curated by the TaleStudy team.</p>
+        <div class="admin-form">
+          <h3>Add Review</h3>
+          <div class="form-group">
+            <label>Book Title</label>
+            <input type="text" id="reviewTitle" placeholder="e.g. Steps to Christ" />
+          </div>
+          <div class="form-group">
+            <label>Author</label>
+            <input type="text" id="reviewAuthor" placeholder="e.g. Ellen G. White" />
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <input type="text" id="reviewCategory" placeholder="e.g. Devotional, Theology, Biography" />
+          </div>
+          <div class="form-group">
+            <label>Your Review</label>
+            <textarea id="reviewText" placeholder="Write a thoughtful review…" style="min-height:140px;"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Rating (1–5)</label>
+            <input type="number" id="reviewRating" min="1" max="5" value="5" style="width:100px;" />
+          </div>
+          <div class="form-group">
+            <label>Cover Image URL</label>
+            <input type="url" id="reviewCover" placeholder="https://…" />
+          </div>
+          <button class="btn btn--primary" id="saveReview">Publish Review →</button>
+        </div>
+        <h3 style="margin-bottom:16px;">Published Reviews</h3>
+        <div class="admin-list" id="adminReviewsList"><div class="loading"><div class="spinner"></div></div></div>
+      </div>
+
+      <!-- PRAYER REQUESTS PANEL -->
+      <div class="admin-panel" id="panel-requests">
+        <h2>Prayer Requests</h2>
+        <p>View all submitted prayer requests. You can remove inappropriate entries.</p>
+        <div class="admin-list" id="adminRequestsList"><div class="loading"><div class="spinner"></div></div></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="../js/app.js"></script>
+<script>
+// ─── Auth ───
+auth.onAuthStateChanged(user => {
+  if (user) {
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('adminDashboard').style.display = 'flex';
+    document.getElementById('adminDashboard').style.flexDirection = 'column';
+    document.getElementById('adminUserEmail').textContent = user.email;
+    initDashboard();
+  } else {
+    document.getElementById('loginScreen').style.display = 'flex';
+    document.getElementById('adminDashboard').style.display = 'none';
+  }
+});
+
+document.getElementById('loginBtn').addEventListener('click', () => {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass = document.getElementById('loginPassword').value;
+  const errEl = document.getElementById('loginError');
+  errEl.style.display = 'none';
+  auth.signInWithEmailAndPassword(email, pass).catch(err => {
+    errEl.textContent = err.message;
+    errEl.style.display = 'block';
+  });
+});
+
+document.getElementById('signupBtn').addEventListener('click', () => {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass = document.getElementById('loginPassword').value;
+  const errEl = document.getElementById('loginError');
+  errEl.style.display = 'none';
+  if (!email || pass.length < 6) { errEl.textContent = 'Enter email and a password (6+ chars).'; errEl.style.display='block'; return; }
+  auth.createUserWithEmailAndPassword(email, pass).catch(err => {
+    errEl.textContent = err.message; errEl.style.display = 'block';
+  });
+});
+
+document.getElementById('logoutBtn').addEventListener('click', () => auth.signOut());
+
+// ─── Nav ───
+document.querySelectorAll('.admin-nav-item').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.admin-nav-item').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(`panel-${btn.dataset.panel}`).classList.add('active');
+  });
+});
+
+function initDashboard() {
+  loadVersePreview();
+  loadAdminStudies();
+  loadAdminQuotes();
+  loadAdminPassages();
+  loadAdminReviews();
+  loadAdminRequests();
+}
+
+// ─── VERSE ───
+function loadVersePreview() {
+  db.ref('dailyVerse').once('value').then(snap => {
+    const v = snap.val();
+    document.getElementById('currentVersePreview').textContent = v ? `"${v.text}" — ${v.reference}` : 'Not set yet.';
+  });
+}
+document.getElementById('saveVerse').addEventListener('click', () => {
+  const text = document.getElementById('verseText').value.trim();
+  const reference = document.getElementById('verseRef').value.trim();
+  if (!text || !reference) return showToast('Fill in both fields.');
+  db.ref('dailyVerse').set({ text, reference }).then(() => {
+    showToast('Verse updated!');
+    document.getElementById('verseText').value = '';
+    document.getElementById('verseRef').value = '';
+    loadVersePreview();
+  });
+});
+
+// ─── STUDIES ───
+document.getElementById('saveStudy').addEventListener('click', () => {
+  const title = document.getElementById('studyTitle').value.trim();
+  const category = document.getElementById('studyCategory').value.trim();
+  const excerpt = document.getElementById('studyExcerpt').value.trim();
+  const body = document.getElementById('studyBody').value.trim();
+  const image = document.getElementById('studyImage').value.trim();
+  if (!title || !body) return showToast('Title and body are required.');
+  db.ref('studies').push({ title, category, excerpt, body, image, date: Date.now() }).then(() => {
+    showToast('Study published! ✓');
+    ['studyTitle','studyCategory','studyExcerpt','studyBody','studyImage'].forEach(id => document.getElementById(id).value = '');
+    loadAdminStudies();
+  });
+});
+
+function loadAdminStudies() {
+  db.ref('studies').orderByChild('date').once('value').then(snap => {
+    const el = document.getElementById('adminStudiesList');
+    if (!snap.exists()) { el.innerHTML = '<p style="color:var(--muted)">No studies yet.</p>'; return; }
+    const items = Object.entries(snap.val()).reverse();
+    el.innerHTML = items.map(([key, s]) => `
+      <div class="admin-list-item">
+        <div class="admin-list-item-body">
+          <h4>${sanitize(s.title)}</h4>
+          <p>${sanitize(s.category || '')} · ${formatDate(s.date)}</p>
+        </div>
+        <button class="admin-delete" onclick="del('studies','${key}', loadAdminStudies)">Delete</button>
+      </div>
+    `).join('');
+  });
+}
+
+// ─── QUOTES ───
+document.getElementById('saveQuote').addEventListener('click', () => {
+  const text = document.getElementById('quoteText').value.trim();
+  const author = document.getElementById('quoteAuthorInput').value.trim();
+  if (!text || !author) return showToast('Fill in both fields.');
+  db.ref('quotes').push({ text, author }).then(() => {
+    showToast('Quote saved! ✓');
+    document.getElementById('quoteText').value = '';
+    document.getElementById('quoteAuthorInput').value = '';
+    loadAdminQuotes();
+  });
+});
+
+function loadAdminQuotes() {
+  db.ref('quotes').once('value').then(snap => {
+    const el = document.getElementById('adminQuotesList');
+    if (!snap.exists()) { el.innerHTML = '<p style="color:var(--muted)">No quotes yet.</p>'; return; }
+    el.innerHTML = Object.entries(snap.val()).map(([key, q]) => `
+      <div class="admin-list-item">
+        <div class="admin-list-item-body">
+          <p style="font-style:italic;">"${sanitize(q.text.slice(0,100))}…"</p>
+          <p>— ${sanitize(q.author)}</p>
+        </div>
+        <button class="admin-delete" onclick="del('quotes','${key}', loadAdminQuotes)">Delete</button>
+      </div>
+    `).join('');
+  });
+}
+
+// ─── PASSAGES ───
+document.getElementById('savePassage').addEventListener('click', () => {
+  const reference = document.getElementById('passRef').value.trim();
+  const text = document.getElementById('passText').value.trim();
+  const topic = document.getElementById('passTopic').value.trim();
+  const note = document.getElementById('passNote').value.trim();
+  if (!reference || !text) return showToast('Reference and text are required.');
+  db.ref('passages').push({ reference, text, topic, note }).then(() => {
+    showToast('Passage added! ✓');
+    ['passRef','passText','passTopic','passNote'].forEach(id => document.getElementById(id).value = '');
+    loadAdminPassages();
+  });
+});
+
+function loadAdminPassages() {
+  db.ref('passages').once('value').then(snap => {
+    const el = document.getElementById('adminPassagesList');
+    if (!snap.exists()) { el.innerHTML = '<p style="color:var(--muted)">No passages yet.</p>'; return; }
+    el.innerHTML = Object.entries(snap.val()).map(([key, p]) => `
+      <div class="admin-list-item">
+        <div class="admin-list-item-body">
+          <h4>${sanitize(p.reference)}</h4>
+          <p>${sanitize(p.topic || 'No topic')} · ${sanitize(p.text.slice(0,80))}…</p>
+        </div>
+        <button class="admin-delete" onclick="del('passages','${key}', loadAdminPassages)">Delete</button>
+      </div>
+    `).join('');
+  });
+}
+
+// ─── REVIEWS ───
+document.getElementById('saveReview').addEventListener('click', () => {
+  const title = document.getElementById('reviewTitle').value.trim();
+  const author = document.getElementById('reviewAuthor').value.trim();
+  const category = document.getElementById('reviewCategory').value.trim();
+  const review = document.getElementById('reviewText').value.trim();
+  const rating = parseInt(document.getElementById('reviewRating').value) || 5;
+  const cover = document.getElementById('reviewCover').value.trim();
+  if (!title || !author || !review) return showToast('Title, author, and review are required.');
+  db.ref('reviews').push({ title, author, category, review, rating, cover, date: Date.now() }).then(() => {
+    showToast('Review published! ✓');
+    ['reviewTitle','reviewAuthor','reviewCategory','reviewText','reviewCover'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('reviewRating').value = '5';
+    loadAdminReviews();
+  });
+});
+
+function loadAdminReviews() {
+  db.ref('reviews').once('value').then(snap => {
+    const el = document.getElementById('adminReviewsList');
+    if (!snap.exists()) { el.innerHTML = '<p style="color:var(--muted)">No reviews yet.</p>'; return; }
+    el.innerHTML = Object.entries(snap.val()).map(([key, r]) => `
+      <div class="admin-list-item">
+        <div class="admin-list-item-body">
+          <h4>${sanitize(r.title)}</h4>
+          <p>${sanitize(r.author)} · ★${r.rating || 5} · ${sanitize(r.category || '')}</p>
+        </div>
+        <button class="admin-delete" onclick="del('reviews','${key}', loadAdminReviews)">Delete</button>
+      </div>
+    `).join('');
+  });
+}
+
+// ─── REQUESTS ───
+function loadAdminRequests() {
+  db.ref('prayerRequests').orderByChild('timestamp').once('value').then(snap => {
+    const el = document.getElementById('adminRequestsList');
+    if (!snap.exists()) { el.innerHTML = '<p style="color:var(--muted)">No requests yet.</p>'; return; }
+    el.innerHTML = Object.entries(snap.val()).reverse().map(([key, r]) => `
+      <div class="admin-list-item">
+        <div class="admin-list-item-body">
+          <h4>${sanitize(r.name || 'Anonymous')} <span style="font-family:var(--sans); font-size:0.72rem; color:var(--muted); font-weight:400;">${sanitize(r.category || '')}</span></h4>
+          <p>${sanitize(r.text)}</p>
+          <p style="font-family:var(--sans); font-size:0.7rem; color:var(--muted); margin-top:4px;">${formatDate(r.timestamp)}</p>
+        </div>
+        <button class="admin-delete" onclick="del('prayerRequests','${key}', loadAdminRequests)">Remove</button>
+      </div>
+    `).join('');
+  });
+}
+
+// ─── Delete helper ───
+function del(path, key, reloadFn) {
+  if (!confirm('Are you sure you want to delete this?')) return;
+  db.ref(`${path}/${key}`).remove().then(() => {
+    showToast('Deleted.');
+    reloadFn();
+  });
+}
+</script>
+</body>
+</html>

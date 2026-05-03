@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prayer Requests — TaleStudy</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar__inner">
+    <a href="../index.html" class="navbar__logo">Tale<span>Study</span></a>
+    <ul class="navbar__links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="study.html">Daily Study</a></li>
+      <li><a href="bible.html">Bible</a></li>
+      <li><a href="reviews.html">Book Reviews</a></li>
+      <li><a href="requests.html">Prayer</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <a href="admin.html" class="admin-link">Admin ↗</a>
+    <button class="navbar__hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="../index.html">Home</a>
+  <a href="study.html">Daily Study</a>
+  <a href="bible.html">Bible</a>
+  <a href="reviews.html">Book Reviews</a>
+  <a href="requests.html">Prayer</a>
+  <a href="about.html">About</a>
+</div>
+
+<main class="page-body">
+
+  <div class="page-banner">
+    <img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?w=1200&q=80" alt="Prayer" loading="eager" />
+    <div class="page-banner__content">
+      <p class="label">Community</p>
+      <h1>Prayer Wall</h1>
+    </div>
+  </div>
+
+  <!-- Form -->
+  <section>
+    <div class="container" style="display:grid; grid-template-columns: 1fr 1.4fr; gap: 64px; align-items:start;">
+
+      <div>
+        <div class="section-header">
+          <p class="label">Submit</p>
+          <h2>Share Your Request</h2>
+          <div class="divider"></div>
+          <p style="color:var(--muted); font-size:1rem;">This is a safe space. Your prayer request will be seen and lifted by our community.</p>
+        </div>
+
+        <div style="background:var(--warm-white); border:1px solid var(--border); border-radius:var(--radius); padding:36px;">
+          <div class="form-group">
+            <label>Your Name <span style="color:var(--muted); font-weight:400;">(or Anonymous)</span></label>
+            <input type="text" id="reqName" placeholder="Your name or 'Anonymous'" />
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select id="reqCategory">
+              <option value="General">General</option>
+              <option value="Health">Health & Healing</option>
+              <option value="Family">Family</option>
+              <option value="Career">Career & Studies</option>
+              <option value="Spiritual">Spiritual Growth</option>
+              <option value="Finances">Finances</option>
+              <option value="Relationships">Relationships</option>
+              <option value="Thanksgiving">Thanksgiving</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Your Prayer Request</label>
+            <textarea id="reqText" placeholder="Share what is on your heart. The community will pray with you…" style="min-height:160px;"></textarea>
+          </div>
+          <button class="btn btn--primary" id="submitRequest" style="width:100%; justify-content:center;">🙏 Submit Request</button>
+        </div>
+
+        <!-- Promise block -->
+        <div style="background:var(--charcoal); color:var(--cream); border-radius:var(--radius); padding:28px; margin-top:24px;">
+          <p class="label" style="color:var(--amber-light); margin-bottom:12px;">A Promise</p>
+          <p style="font-style:italic; font-size:1.1rem; line-height:1.7;">"Again I say to you that if two of you agree on earth concerning anything that they ask, it will be done for them by My Father in heaven."</p>
+          <p style="font-family:var(--sans); font-size:0.78rem; color:var(--amber-light); margin-top:10px; letter-spacing:0.1em;">— Matthew 18:19</p>
+        </div>
+      </div>
+
+      <!-- Requests list -->
+      <div>
+        <div class="section-header">
+          <p class="label">Community Requests</p>
+          <h2>Prayer Wall</h2>
+          <div class="divider"></div>
+        </div>
+
+        <!-- Filter -->
+        <div class="bible-nav" id="reqFilter" style="margin-bottom:28px;">
+          <button class="active" data-cat="all">All</button>
+          <button data-cat="Health">Health</button>
+          <button data-cat="Family">Family</button>
+          <button data-cat="Spiritual">Spiritual</button>
+          <button data-cat="Thanksgiving">Thanksgiving</button>
+        </div>
+
+        <div id="requestsList">
+          <div class="loading"><div class="spinner"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand-name">Tale<span>Study</span></div>
+        <p class="footer__desc">A devotional space for SDA youths.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul class="footer__links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="study.html">Daily Study</a></li>
+          <li><a href="bible.html">Bible</a></li>
+          <li><a href="reviews.html">Book Reviews</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Developer</h4>
+        <ul class="footer__links">
+          <li><a href="about.html">About Finley</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2025 TaleStudy. Crafted by <a href="about.html">Finley Nyabuga</a>.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="../js/app.js"></script>
+<script>
+let currentCat = 'all';
+const categoryColors = {
+  Health: '#e85d5d', Family: '#5d9ee8', Spiritual: '#c8773a',
+  Career: '#5dc89a', Finances: '#9a5dc8', Relationships: '#c8b45d', Thanksgiving: '#5dc8c8', General: '#888'
+};
+
+// Load requests realtime
+db.ref('prayerRequests').orderByChild('timestamp').on('value', snap => {
+  renderRequests(snap);
+});
+
+function renderRequests(snap) {
+  const el = document.getElementById('requestsList');
+  if (!snap.exists()) {
+    el.innerHTML = '<p style="color:var(--muted); font-family:var(--sans);">No prayer requests yet. Be the first to share.</p>';
+    return;
+  }
+  let requests = Object.values(snap.val()).reverse();
+  if (currentCat !== 'all') requests = requests.filter(r => r.category === currentCat);
+  if (!requests.length) { el.innerHTML = '<p style="color:var(--muted);">No requests in this category.</p>'; return; }
+
+  el.innerHTML = requests.map(r => {
+    const color = categoryColors[r.category] || '#888';
+    return `
+    <div class="request-card" style="border-left-color:${color};">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+        <p class="request-card__name" style="color:${color}; margin:0;">${sanitize(r.name || 'Anonymous')}</p>
+        ${r.category ? `<span style="font-family:var(--sans);font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:3px 10px;background:rgba(0,0,0,0.05);border-radius:100px;color:${color};">${sanitize(r.category)}</span>` : ''}
+      </div>
+      <p class="request-card__text">${sanitize(r.text)}</p>
+      <p class="request-card__date">${formatDate(r.timestamp)}</p>
+    </div>
+  `;
+  }).join('');
+}
+
+// Filter
+document.getElementById('reqFilter').querySelectorAll('button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#reqFilter button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentCat = btn.dataset.cat;
+    db.ref('prayerRequests').orderByChild('timestamp').once('value').then(renderRequests);
+  });
+});
+
+// Submit
+document.getElementById('submitRequest').addEventListener('click', () => {
+  const name = document.getElementById('reqName').value.trim() || 'Anonymous';
+  const category = document.getElementById('reqCategory').value;
+  const text = document.getElementById('reqText').value.trim();
+  if (!text || text.length < 8) return showToast('Please share your request (at least a sentence).');
+  db.ref('prayerRequests').push({ name, category, text, timestamp: Date.now() }).then(() => {
+    document.getElementById('reqName').value = '';
+    document.getElementById('reqText').value = '';
+    document.getElementById('reqCategory').value = 'General';
+    showToast('Your request has been submitted. The community will pray 🙏');
+  }).catch(() => showToast('Something went wrong. Try again.'));
+});
+</script>
+</body>
+</html>

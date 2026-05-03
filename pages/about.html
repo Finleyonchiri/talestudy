@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Finley Nyabuga — TaleStudy</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin: 48px 0;
+    }
+    .stat-item {
+      text-align: center;
+      padding: 32px 20px;
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .stat-number {
+      font-family: var(--serif-display);
+      font-size: 3rem;
+      color: var(--amber);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .stat-label {
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .project-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+    }
+    .project-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+    .project-card:nth-child(even) { direction: rtl; }
+    .project-card:nth-child(even) > * { direction: ltr; }
+    .project-img { height: 220px; object-fit: cover; width: 100%; }
+    .project-body { padding: 36px; display: flex; flex-direction: column; justify-content: center; }
+    .project-body h3 { margin-bottom: 8px; }
+    .project-body p { color: var(--muted); font-size: 0.97rem; margin-bottom: 16px; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .project-tag {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      background: rgba(200,119,58,0.08);
+      color: var(--amber);
+      border-radius: 100px;
+    }
+    @media (max-width: 768px) {
+      .stat-row { grid-template-columns: 1fr 1fr; }
+      .project-card { grid-template-columns: 1fr; }
+      .project-card:nth-child(even) { direction: ltr; }
+      .project-img { height: 180px; }
+    }
+    @media (max-width: 480px) {
+      .stat-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar__inner">
+    <a href="../index.html" class="navbar__logo">Tale<span>Study</span></a>
+    <ul class="navbar__links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="study.html">Daily Study</a></li>
+      <li><a href="bible.html">Bible</a></li>
+      <li><a href="reviews.html">Book Reviews</a></li>
+      <li><a href="requests.html">Prayer</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <a href="admin.html" class="admin-link">Admin ↗</a>
+    <button class="navbar__hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="../index.html">Home</a>
+  <a href="study.html">Daily Study</a>
+  <a href="bible.html">Bible</a>
+  <a href="reviews.html">Book Reviews</a>
+  <a href="requests.html">Prayer</a>
+  <a href="about.html">About</a>
+</div>
+
+<main class="page-body">
+
+  <!-- Hero -->
+  <section style="background: var(--cream-deep); padding-top: 100px;">
+    <div class="container">
+      <div class="about-hero">
+        <div class="about-photo reveal">
+          <!-- Replace with your actual photo src -->
+          <img
+            src="https://images.unsplash.com/photo-1618641986557-1ecd230959aa?w=600&q=80"
+            alt="Finley Nyabuga"
+            id="devPhoto"
+          />
+        </div>
+        <div class="about-text fade-up">
+          <p class="label">Meet the Developer</p>
+          <h1>Finley Onchiri Nyabuga</h1>
+          <p class="about-tagline">Designer. Developer. Storyteller.</p>
+          <p>I'm a multidisciplinary developer and designer based between Kisumu and Nairobi, Kenya. I lead <strong>Tales Online IT Organization</strong> — a creative-tech studio building digital solutions with soul.</p>
+          <p>I study Interior Design at Maseno University while running a parallel professional practice spanning full-stack web development, UI/UX design, graphic design, branding, and fintech strategy.</p>
+          <p>TaleStudy was born from my faith and my craft — a devotional platform that brings the Word closer to young Adventist believers through intentional design and technology.</p>
+          <div class="skills-grid">
+            <span class="skill-tag">PHP & MySQL</span>
+            <span class="skill-tag">Firebase</span>
+            <span class="skill-tag">UI/UX Design</span>
+            <span class="skill-tag">Interior Design</span>
+            <span class="skill-tag">Graphic Design</span>
+            <span class="skill-tag">Branding</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">Python/Dash</span>
+            <span class="skill-tag">Fintech Strategy</span>
+          </div>
+          <div style="display:flex; gap:16px; margin-top:8px; flex-wrap:wrap;">
+            <a href="https://talesonline.co.ke" target="_blank" class="btn btn--primary">Tales Online ↗</a>
+            <a href="mailto:finley@talesonline.co.ke" class="btn btn--outline">Get in Touch</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stat-row reveal">
+        <div class="stat-item">
+          <div class="stat-number">5+</div>
+          <div class="stat-label">Live Projects</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">2</div>
+          <div class="stat-label">Years at Maseno</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">2</div>
+          <div class="stat-label">Cities — KE</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section>
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="label">Portfolio</p>
+        <h2>Selected Projects</h2>
+        <div class="divider"></div>
+        <p>A snapshot of what gets built when design instinct meets engineering discipline.</p>
+      </div>
+
+      <div class="project-card reveal">
+        <img class="project-img" src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&q=75" alt="Rilo" loading="lazy" />
+        <div class="project-body">
+          <p class="label" style="margin-bottom:8px;">Social / Dating</p>
+          <h3>Rilo</h3>
+          <p>A premium dark-themed social and dating platform built on PHP, MySQL, and Firebase Realtime Database. Features real-time messaging with typing indicators, community group chats, a scoring-based matching engine, and a full PJAX navigation system.</p>
+          <div class="project-tags">
+            <span class="project-tag">PHP</span>
+            <span class="project-tag">Firebase</span>
+            <span class="project-tag">MySQL</span>
+            <span class="project-tag">JavaScript</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <img class="project-img" src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=75" alt="Msanii Real Estate" loading="lazy" />
+        <div class="project-body">
+          <p class="label" style="margin-bottom:8px;">Real Estate</p>
+          <h3>Msanii Real Estate</h3>
+          <p>A full-featured property management and booking platform with a dark-orange premium design system, inbox messaging, admin controls, and a sophisticated property listing interface.</p>
+          <div class="project-tags">
+            <span class="project-tag">PHP</span>
+            <span class="project-tag">MySQL</span>
+            <span class="project-tag">UI/UX</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <img class="project-img" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=75" alt="Overdose Analytics" loading="lazy" />
+        <div class="project-body">
+          <p class="label" style="margin-bottom:8px;">Data Analytics</p>
+          <h3>Overdose Analytics</h3>
+          <p>A cyberpunk-aesthetic dashboard built in Python/Dash for data visualization and real-time analytics. Dark, editorial, and built for precision reading of complex datasets.</p>
+          <div class="project-tags">
+            <span class="project-tag">Python</span>
+            <span class="project-tag">Dash</span>
+            <span class="project-tag">Data Viz</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <img class="project-img" src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=600&q=75" alt="Cardinal Otunga Library" loading="lazy" />
+        <div class="project-body">
+          <p class="label" style="margin-bottom:8px;">Library System</p>
+          <h3>Cardinal Otunga Library</h3>
+          <p>A comprehensive library management system for Cardinal Otunga High School — covering cataloguing, borrowing workflows, student records, and librarian admin controls.</p>
+          <div class="project-tags">
+            <span class="project-tag">PHP</span>
+            <span class="project-tag">MySQL</span>
+            <span class="project-tag">Management</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Philosophy -->
+  <section style="background:var(--charcoal); padding: 80px 0;">
+    <div class="container--narrow" style="text-align:center;">
+      <p class="label" style="color:var(--amber-light); margin-bottom:20px;">Philosophy</p>
+      <h2 style="color:var(--cream); margin-bottom:24px;">Faith-rooted. Globally ambitious. Relentlessly original.</h2>
+      <p style="color:rgba(247,243,236,0.65); font-size:1.1rem; line-height:1.8; margin-bottom:32px;">
+        I build things that outlast trends. Every product I touch — whether digital or spatial — carries a philosophy of restraint, depth, and purpose. I'm not chasing the next framework; I'm building something that matters to real people in real communities.
+      </p>
+      <p style="font-family:var(--sans); font-size:0.8rem; letter-spacing:0.14em; color:var(--amber-light); text-transform:uppercase;">Finley Nyabuga · Tales Online · Nairobi</p>
+    </div>
+  </section>
+
+  <!-- AI Mashinani -->
+  <section style="background:var(--cream-deep);">
+    <div class="container">
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items:center;">
+        <div class="reveal">
+          <p class="label">Community Initiative</p>
+          <h2>AI Mashinani</h2>
+          <div class="divider"></div>
+          <p style="color:var(--muted);">
+            Alongside <strong>Edward Odongo</strong>, I co-lead <em>AI Mashinani</em> — a community education initiative taking AI literacy to grassroots communities across Kenya. We believe artificial intelligence should not be a privilege.
+          </p>
+          <p style="color:var(--muted);">
+            The initiative covers practical AI skills, digital entrepreneurship, and technology ethics — delivered in accessible formats to youth who may otherwise be left behind in the AI revolution.
+          </p>
+        </div>
+        <div class="reveal">
+          <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600&q=80" alt="AI Mashinani" style="border-radius:var(--radius); box-shadow:var(--shadow);" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand-name">Tale<span>Study</span></div>
+        <p class="footer__desc">A devotional platform for SDA youths — built by Finley Nyabuga of Tales Online IT.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul class="footer__links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="study.html">Daily Study</a></li>
+          <li><a href="bible.html">Bible</a></li>
+          <li><a href="reviews.html">Book Reviews</a></li>
+          <li><a href="requests.html">Prayer</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul class="footer__links">
+          <li><a href="https://talesonline.co.ke" target="_blank">Tales Online ↗</a></li>
+          <li><a href="admin.html">Admin Portal</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2025 TaleStudy. Crafted by <a href="about.html">Finley Nyabuga</a> — Tales Online IT.</span>
+      <span>Kisumu · Nairobi · Kenya</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>
